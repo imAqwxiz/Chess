@@ -665,6 +665,11 @@ void ChessMenu::update(float) {
 #endif
 }
 
+void ChessMenu::onEnterTransitionDidFinish() {
+    CCLayer::onEnterTransitionDidFinish();
+    m_leaving = false;
+}
+
 void ChessMenu::onPlay(CCObject*) {
     if (m_leaving) return;
 

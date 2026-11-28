@@ -24,6 +24,7 @@ protected:
     bool m_leaving = false;
 
 public:
+    void onEnterTransitionDidFinish() override;
     static ChessMenu* create();
     static CCScene* scene();
 };
