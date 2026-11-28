@@ -1,4 +1,4 @@
-
+#include "SetupMenu.hpp"
 #include "PlayMenu.hpp"
 #include "ChessUI.hpp"
 
@@ -522,6 +522,27 @@ bool PlayMenu::init() {
     accent->setPosition({10.f, 12.f});
     card->addChild(accent);
 
+    // Card click area
+    auto cardMenu = CCMenu::create();
+    cardMenu->setPosition({0.f, 0.f});
+    content->addChild(cardMenu, 20);
+
+    auto hitArea = CCLayerColor::create(
+        {0, 0, 0, 0},
+        cardW,
+        cardH
+    );
+
+    auto cardButton = HoverButton::create(
+        hitArea,
+        this,
+        menu_selector(PlayMenu::onPlayOverTheBoard)
+    );
+
+    cardButton->setPosition({cardX, cardY});
+    cardMenu->addChild(cardButton);
+    m_buttons.push_back(cardButton);
+
     // Entrance animation
     content->setPosition({0.f, -35.f});
 
@@ -570,3 +591,21 @@ void PlayMenu::keyBackClicked() {
     this->onBack(nullptr);
 }
 
+
+void PlayMenu::onPlayOverTheBoard(CCObject*) {
+    if (m_leaving) return;
+
+    m_leaving = true;
+
+    CCDirector::sharedDirector()->pushScene(
+        CCTransitionFade::create(
+            0.5f,
+            SetupMenu::scene()
+        )
+    );
+}
+
+void PlayMenu::onEnterTransitionDidFinish() {
+    CCLayer::onEnterTransitionDidFinish();
+    m_leaving = false;
+}

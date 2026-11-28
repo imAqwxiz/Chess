@@ -14,6 +14,8 @@ protected:
     void keyBackClicked() override;
 
     void onBack(CCObject*);
+    void onPlayOverTheBoard(CCObject*);
+    void onEnterTransitionDidFinish() override;
 
     std::vector<HoverButton*> m_buttons;
     bool m_leaving = false;
