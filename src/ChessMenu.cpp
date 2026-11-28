@@ -670,7 +670,7 @@ void ChessMenu::onPlay(CCObject*) {
 
     m_leaving = true;
 
-    CCDirector::sharedDirector()->pushSceneWithTransition(
+    CCDirector::sharedDirector()->pushScene(
         0.5f,
         PlayMenu::scene(),
         PopTransition::kPopTransitionFade

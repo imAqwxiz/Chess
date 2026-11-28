@@ -524,16 +524,11 @@ bool PlayMenu::init() {
 
     // Entrance animation
     content->setPosition({0.f, -35.f});
-    content->setOpacity(0);
 
     content->runAction(CCSequence::create(
         CCDelayTime::create(0.12f),
-        CCSpawn::create(
-            CCEaseExponentialOut::create(
-                CCMoveTo::create(0.65f, {0.f, 0.f})
-            ),
-            CCFadeTo::create(0.4f, 255),
-            nullptr
+        CCEaseExponentialOut::create(
+            CCMoveTo::create(0.65f, {0.f, 0.f})
         ),
         nullptr
     ));
