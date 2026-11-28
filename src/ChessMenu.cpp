@@ -673,7 +673,6 @@ void ChessMenu::onPlay(CCObject*) {
     CCDirector::sharedDirector()->pushScene(
         CCTransitionFade::create(0.5f, PlayMenu::scene())
     );
-    );
 }
 
 void ChessMenu::onBack(CCObject*) {
