@@ -1,4 +1,6 @@
+#include "PlayMenu.hpp"
 #include "ChessMenu.hpp"
+#include "PlayMenu.hpp"
 #include "ChessUI.hpp"
 #include "GameHistory.hpp"
 
@@ -664,8 +666,15 @@ void ChessMenu::update(float) {
 }
 
 void ChessMenu::onPlay(CCObject*) {
-    // Placeholder until the board exists
-    FLAlertLayer::create("GDChess", "The board is coming next!", "OK")->show();
+    if (m_leaving) return;
+
+    m_leaving = true;
+
+    CCDirector::sharedDirector()->pushSceneWithTransition(
+        0.5f,
+        PlayMenu::scene(),
+        PopTransition::kPopTransitionFade
+    );
 }
 
 void ChessMenu::onBack(CCObject*) {
