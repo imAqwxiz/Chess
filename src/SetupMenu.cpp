@@ -135,12 +135,12 @@ bool SetupMenu::init() {
     this->addChild(menu, 10);
 
     auto back = HoverButton::create(
-        makeButton("Back", {58.f, 34.f}),
+        makeButton("Back", {42.f, 28.f}),
         this,
         menu_selector(SetupMenu::onBack)
     );
 
-    back->setPosition({42.f, win.height - barH - 25.f});
+    back->setPosition({30.f, win.height - barH - 18.f});
     menu->addChild(back);
     m_buttons.push_back(back);
 
@@ -203,13 +203,13 @@ bool SetupMenu::init() {
     root->addChild(m_rotateValue);
 
     auto rotateBtn = HoverButton::create(
-        makeButton("Toggle", {92.f, 30.f}),
+        makeButton("Toggle", {68.f, 26.f}),
         this,
         menu_selector(SetupMenu::onRotateToggle)
     );
 
     rotateBtn->setPosition({
-        right - 46.f,
+        right - 34.f,
         cy + panelH / 2.f - 61.f
     });
 
@@ -238,20 +238,20 @@ bool SetupMenu::init() {
     root->addChild(m_typeValue);
 
     auto normal = HoverButton::create(
-        makeButton("Normal", {112.f, 34.f}),
+        makeButton("Normal", {88.f, 29.f}),
         this,
         menu_selector(SetupMenu::onNormal)
     );
-    normal->setPosition({cx - 62.f, cy - 2.f});
+    normal->setPosition({cx - 48.f, cy - 2.f});
     menu->addChild(normal);
     m_buttons.push_back(normal);
 
     auto chess960 = HoverButton::create(
-        makeButton("Chess960", {112.f, 34.f}),
+        makeButton("Chess960", {88.f, 29.f}),
         this,
         menu_selector(SetupMenu::onChess960)
     );
-    chess960->setPosition({cx + 62.f, cy - 2.f});
+    chess960->setPosition({cx + 48.f, cy - 2.f});
     menu->addChild(chess960);
     m_buttons.push_back(chess960);
 
@@ -285,13 +285,13 @@ bool SetupMenu::init() {
     root->addChild(m_blackName);
 
     auto swap = HoverButton::create(
-        makeButton("Swap sides", {132.f, 32.f}),
+        makeButton("Swap sides", {104.f, 28.f}),
         this,
         menu_selector(SetupMenu::onSwap)
     );
 
     swap->setPosition({
-        cx, cy - panelH / 2.f - 22.f
+        cx, cy - panelH / 2.f - 18.f
     });
 
     menu->addChild(swap);
